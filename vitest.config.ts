@@ -15,7 +15,13 @@ export default defineConfig({
         "src/domain/**": { lines: 100, functions: 100, statements: 100, branches: 100 },
       },
       include: ["src/**/*.ts", "src/**/*.tsx"],
-      exclude: ["src/app/layout.tsx", "src/**/index.ts"],
+      exclude: [
+        "src/app/layout.tsx",
+        "src/application/index.ts",
+        "src/components/index.ts",
+        "src/domain/index.ts",
+        "src/features/index.ts",
+      ],
     },
   },
 });
