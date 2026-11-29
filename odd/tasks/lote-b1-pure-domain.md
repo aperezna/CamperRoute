@@ -30,10 +30,10 @@ Checks: `corepack pnpm typecheck`, `corepack pnpm lint`, `corepack pnpm test:uni
 
 ## Tasks
 
-- T1 (S1) — delegated implementation with RED/GREEN/REFACTOR evidence; status: complete; commit: TBD.
-- T2 (S2) — delegated implementation with RED/GREEN/REFACTOR evidence; status: complete; commit: TBD.
-- T3 (S3-S4) — delegated implementation plus parent contract correction and coverage expansion; status: complete; commit: TBD.
-- T4 (S5) — independent read-only verification and RDD review; status: partial, scratch dependency setup blocked verifier commands; commit: TBD.
+- T1 (S1) — delegated implementation with RED/GREEN/REFACTOR evidence; status: complete; commit: `36e8c2a`.
+- T2 (S2) — delegated implementation with RED/GREEN/REFACTOR evidence; status: complete; commit: `36e8c2a`.
+- T3 (S3-S4) — delegated implementation plus parent contract correction and coverage expansion; status: complete; commit: `36e8c2a`.
+- T4 (S5) — independent read-only verification and RDD review; status: partial, scratch dependency setup blocked verifier commands; commit: `36e8c2a`.
 
 ## Log
 
