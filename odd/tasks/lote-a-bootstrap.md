@@ -1,6 +1,6 @@
 # Lote A — Bootstrap Técnico
 Objective: bootstrap CamperRoute with Nordic Overland tokens, PostgreSQL 16 Docker, and `/api/health`.
-Branch: `feat/lote-a-bootstrap` · Delivery: one reviewable batch, ~400 authored LOC budget · Runner: pnpm
+Branch: `feat/lote-a-bootstrap` · Delivery: two reviewable work units · Runner: pnpm
 
 ## Specs
 
@@ -31,10 +31,10 @@ Checks: all applicable commands above; `gga` if installed.
 
 ## Tasks
 
-- T1 (S1, S5) — delegated implementation; status: partial; commit: TBD.
-- T2 (S2, S3) — delegated implementation; status: partial; commit: TBD.
-- T3 (S4) — delegated implementation; status: complete structurally; commit: TBD.
-- T4 (S1-S5) — independent read-only verification and RDD review; status: blocked by environment and missing `.env.example`; commit: TBD.
+- T1 (S1, S5) — delegated implementation; status: complete; commit: `c636f08`.
+- T2 (S2, S3) — delegated implementation; status: complete; commit: `c636f08`.
+- T3 (S4) — delegated implementation; status: complete structurally; commit: `c636f08`.
+- T4 (S1-S5) — independent read-only verification and RDD review; status: complete with e2e pending; commits: `22e3f21`, `c636f08`.
 
 ## Log
 
@@ -51,3 +51,5 @@ L5 — Parent recheck: `corepack pnpm typecheck`, `corepack pnpm lint`, `corepac
 L6 — Lote A bounded fix: lint now ignores generated coverage and uses named config exports; health route composition no longer imports infrastructure directly, and the application barrel no longer re-exports infrastructure. Coverage includes production DB/health files while preserving the explicit domain 100% threshold. Unit and coverage suites pass; integration failure-contract passes while the real PostgreSQL success case is skipped because local PostgreSQL is unavailable. Build and Docker Compose config pass. `gga run --no-cache` remains parent-owned after staging.
 
 L7 — Integration rerun in the same batch reached local PostgreSQL 16: both public `/api/health` success and sanitized failure tests passed. Section 6 integration status is therefore verified; no build, lint, typecheck, unit, coverage, or compose claims are changed beyond observed passing commands.
+
+L8 — Delivery split after native review context exceeded its budget: `22e3f21` contains the package manifest and lockfile (medium assessment, review not due); `c636f08` contains the runtime, Docker, health API, tests, tokens, and verification metadata (high assessment, 4R review acknowledged as lineage `review-c6fa3a662e4289ab`). Review findings are non-blocking warnings; e2e remains pending.
