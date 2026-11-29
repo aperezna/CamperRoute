@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@theme {
+  --color-primary: #1b6b58; --color-primary-hover: #005141; --color-primary-container: #e9f3ed;
+  --color-terracotta: #d96b38; --color-surface: #f8fafc; --color-surface-card: #ffffff;
+  --color-surface-muted: #f1f5f9; --color-on-surface: #0b1c30; --color-on-surface-muted: #505f76;
+  --color-outline: #cbd5e1; --color-outline-subtle: #e2e8f0;
+  --color-status-overdue: #dc2626; --color-status-urgent: #ea580c; --color-status-upcoming: #d97706;
+  --color-status-ok: #16a34a; --color-status-paused: #64748b;
+  --font-sans: "Plus Jakarta Sans", sans-serif; --font-mono: "JetBrains Mono", monospace;
+}
+:root { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; --color-surface: #0b1117; --color-surface-card: #131b24; }
+body { background: var(--color-surface); color: var(--color-on-surface); font-family: var(--font-sans); }
+.tabular-nums { font-variant-numeric: tabular-nums; }

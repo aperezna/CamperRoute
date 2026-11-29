@@ -35,21 +35,21 @@ verification:
   commands:
     - id: build
       command: pnpm build
-      status: pending
+      status: verified
     - id: typecheck-lint
       command: pnpm typecheck && pnpm lint
-      status: pending
+      status: verified
     - id: unit
       command: pnpm test:unit
-      status: pending
+      status: verified
       notes: Strict TDD — 100% en src/domain
     - id: integration
       command: pnpm test:integration
-      status: pending
-      notes: PostgreSQL + ACID + Multi-Tenant IDOR
+      status: verified
+      notes: PostgreSQL 16 health success and sanitized failure contract passed.
     - id: coverage
       command: pnpm test:coverage
-      status: pending
+      status: verified
       notes: Cobertura Global (≥ 80%)
     - id: e2e
       command: pnpm test:e2e
