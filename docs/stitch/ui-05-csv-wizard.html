@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV Route Import — Step 3: Geocoding &amp; Map Preview — CamperRoute</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B6B58',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#005141',
+        'primary-container': '#E9F3ED',
+        'on-primary-container': '#00382C',
+        'terracotta': '#D96B38',
+        'terracotta-hover': '#C05827',
+        'terracotta-container': '#FFEDE7',
+        'on-terracotta-container': '#581D00',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#F1F5F9',
+        'on-surface': '#0B1C30',
+        'on-surface-muted': '#505F76',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'status-overdue': '#DC2626',
+        'status-overdue-bg': '#FFEDEA',
+        'status-overdue-text': '#93000B',
+        'status-urgent': '#EA580C',
+        'status-urgent-bg': '#FFEDE7',
+        'status-urgent-text': '#7F2B00',
+        'status-upcoming': '#D97706',
+        'status-upcoming-bg': '#FFEDE3',
+        'status-upcoming-text': '#6E3900',
+        'status-ok': '#16A34A',
+        'status-ok-bg': '#DCFCE7',
+        'status-ok-text': '#005320',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Wizard Header & 4-Step Progress Stepper -->
+    <header class="bg-surface-card border-b border-outline-subtle px-xl py-lg flex flex-col gap-lg">
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <a href="../dashboard-desktop/CamperRouteDashboard.html" class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0" aria-label="CamperRoute Home">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 17h18M5 17V9a2 2 0 0 1 2-2h7l4 4v6M7 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0"></path>
+            </svg>
+          </a>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-tight">CSV Route Import Wizard</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">routes_2026_summer_export.csv · 2 routes, 15 stages</p>
+          </div>
+        </div>
+
+        <!-- 4-Step Horizontal Progress Stepper -->
+        <nav aria-label="Import progress" class="flex flex-wrap items-center gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="w-6 h-6 rounded-full bg-status-ok-bg text-status-ok-text flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[15px] text-status-ok" aria-hidden="true">check</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">1. Upload &amp; Config</span>
+          </div>
+          <span class="w-6 h-px bg-outline-subtle hidden sm:block" aria-hidden="true"></span>
+          <div class="flex items-center gap-sm">
+            <span class="w-6 h-6 rounded-full bg-status-ok-bg text-status-ok-text flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[15px] text-status-ok" aria-hidden="true">check</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">2. Syntax Validation</span>
+          </div>
+          <span class="w-6 h-px bg-outline-subtle hidden sm:block" aria-hidden="true"></span>
+          <div class="flex items-center gap-sm">
+            <span class="w-6 h-6 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums">3</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">3. Geocoding &amp; Map Preview</span>
+          </div>
+          <span class="w-6 h-px bg-outline-subtle hidden sm:block" aria-hidden="true"></span>
+          <div class="flex items-center gap-sm">
+            <span class="w-6 h-6 rounded-full bg-surface-muted text-on-surface-muted font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums">4</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">4. Confirm Import</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Subtle Info Banner -->
+      <div id="geocode-banner" role="status" class="px-lg py-sm rounded bg-status-upcoming-bg border border-outline-subtle flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span id="banner-icon" class="material-symbols-outlined text-[18px] text-status-upcoming" aria-hidden="true">warning</span>
+          <p id="banner-text" data-design-text-token="body-sm" class="font-body text-body-sm text-status-upcoming-text text-balance">
+            14 of 15 stops geocoded · 1 ambiguous city needs your review before atomic import
+          </p>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-status-upcoming-text tabular-nums shrink-0">14 / 15</span>
+      </div>
+    </header>
+
+    <!-- Main Split-Screen Workspace (55% Table / 45% Map) -->
+    <main class="flex-1 p-xl pb-24 grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- Left Panel (~55% -> 7 cols): Validation Data Table -->
+      <section aria-label="Geocoding validation table" class="lg:col-span-7 bg-surface-card border border-outline-subtle rounded-md overflow-hidden">
+        <div class="px-lg py-md border-b border-outline-subtle flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Stage Geocoding Review</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Showing key rows (15 total)</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface border-b border-outline-subtle">
+                <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">Row #</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">Route</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">Order</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">City &amp; Country</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase text-right">Declared km</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">Geocode Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-subtle">
+              <tr>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface-muted tabular-nums">1</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface">RT-ALS</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface tabular-nums">1</td>
+                <td class="px-md py-sm font-body text-body-sm text-on-surface">Colmar, France</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface tabular-nums text-right">245 km</td>
+                <td class="px-md py-sm">
+                  <div class="flex flex-col gap-xs">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-ok-bg text-status-ok-text font-label text-label-sm w-fit">
+                      <span class="material-symbols-outlined text-[13px] text-status-ok" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm">Resolved</span>
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">48.0794, 7.3585</span>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface-muted tabular-nums">4</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface">RT-ALS</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface tabular-nums">4</td>
+                <td class="px-md py-sm font-body text-body-sm text-on-surface">Baden-Baden, Germany</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface tabular-nums text-right">115 km</td>
+                <td class="px-md py-sm">
+                  <div class="flex flex-col gap-xs">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-ok-bg text-status-ok-text font-label text-label-sm w-fit">
+                      <span class="material-symbols-outlined text-[13px] text-status-ok" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm">Resolved</span>
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">48.7606, 8.2398</span>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface-muted tabular-nums">6</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface">RT-AND</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface tabular-nums">1</td>
+                <td class="px-md py-sm font-body text-body-sm text-on-surface">Sevilla, Spain</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface tabular-nums text-right">310 km</td>
+                <td class="px-md py-sm">
+                  <div class="flex flex-col gap-xs">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-ok-bg text-status-ok-text font-label text-label-sm w-fit">
+                      <span class="material-symbols-outlined text-[13px] text-status-ok" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm">Resolved</span>
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">37.3891, -5.9845</span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 7: Highlighted in Soft Amber with Inline Dropdown + Pick on Map -->
+              <tr id="row-7" class="bg-status-upcoming-bg">
+                <td class="px-md py-md font-mono text-mono-sm text-status-upcoming-text tabular-nums align-top">7</td>
+                <td class="px-md py-md font-mono text-mono-sm text-status-upcoming-text align-top">RT-AND</td>
+                <td class="px-md py-md font-mono text-mono-sm text-status-upcoming-text tabular-nums align-top">2</td>
+                <td class="px-md py-md align-top">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">Córdoba, Spain / Argentina</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-status-upcoming-text mt-xs">Ambiguous match</p>
+                </td>
+                <td class="px-md py-md font-mono text-mono-sm text-on-surface tabular-nums text-right align-top">142 km</td>
+                <td class="px-md py-md align-top">
+                  <div class="flex flex-col gap-sm">
+                    <select id="cordoba-select" aria-label="Select candidate match for Row 7 Córdoba" class="w-full rounded border-outline bg-surface-card py-xs px-sm font-body text-body-sm text-on-surface focus:ring-primary">
+                      <option value>Select candidate match...</option>
+                      <option value="es">Córdoba, Andalusia, Spain (37.8882, -4.7794)</option>
+                      <option value="ar">Córdoba, Argentina (-31.4201, -64.1888)</option>
+                    </select>
+                    <button type="button" id="pick-map-btn" class="inline-flex items-center justify-center gap-xs px-sm py-xs rounded bg-surface-card border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-muted transition-colors duration-state-change w-fit">
+                      <span class="material-symbols-outlined text-[15px] text-terracotta" aria-hidden="true">add_location_alt</span>
+                      <span data-design-text-token="label-sm">Pick on Map</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface-muted tabular-nums">8</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface">RT-AND</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface tabular-nums">3</td>
+                <td class="px-md py-sm font-body text-body-sm text-on-surface">Granada, Spain</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface tabular-nums text-right">166 km</td>
+                <td class="px-md py-sm">
+                  <div class="flex flex-col gap-xs">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-ok-bg text-status-ok-text font-label text-label-sm w-fit">
+                      <span class="material-symbols-outlined text-[13px] text-status-ok" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm">Resolved</span>
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">37.1773, -3.5986</span>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface-muted tabular-nums">9</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface">RT-AND</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface tabular-nums">4</td>
+                <td class="px-md py-sm font-body text-body-sm text-on-surface">Ronda, Spain</td>
+                <td class="px-md py-sm font-mono text-mono-sm text-on-surface tabular-nums text-right">178 km</td>
+                <td class="px-md py-sm">
+                  <div class="flex flex-col gap-xs">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-ok-bg text-status-ok-text font-label text-label-sm w-fit">
+                      <span class="material-symbols-outlined text-[13px] text-status-ok" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm">Resolved</span>
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">36.7462, -5.1612</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right Panel (~45% -> 5 cols): Interactive Preview Map -->
+      <section aria-label="Geocoding preview map" class="lg:col-span-5 bg-surface-card border border-outline-subtle rounded-md overflow-hidden flex flex-col">
+        <div class="px-lg py-md border-b border-outline-subtle flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Map Preview</h2>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-upcoming-bg text-status-upcoming-text font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-status-upcoming" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Row 7 highlighted</span>
+          </span>
+        </div>
+
+        <div class="relative bg-surface">
+          <svg viewBox="0 0 500 440" class="w-full h-auto block" role="img" aria-label="Route import geocoding map showing Andalusia and Alsace corridors with Row 7 highlighted">
+            <defs>
+              <pattern id="import-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="0.6" stroke-dasharray="2 4"></path>
+              </pattern>
+            </defs>
+            <rect width="500" height="440" fill="#F8FAFC"></rect>
+            <rect width="500" height="440" fill="url(#import-grid)"></rect>
+
+            <!-- Simplified Europe Coastline -->
+            <g fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.2" stroke-linejoin="round">
+              <path d="M 55 315 L 115 290 L 195 295 L 220 335 L 185 395 L 95 405 L 45 365 Z"></path>
+              <path d="M 195 295 L 210 215 L 295 165 L 365 185 L 345 265 L 265 295 Z"></path>
+              <path d="M 365 185 L 385 110 L 465 115 L 470 210 L 385 235 Z"></path>
+            </g>
+
+            <!-- Route 1: RT-ALS (Pine Green) -->
+            <path d="M 340 190 L 385 155 L 415 165" fill="none" stroke="#1B6B58" stroke-width="3.5" stroke-linecap="round"></path>
+            <circle cx="340" cy="190" r="6" fill="#1B6B58" stroke="#FFFFFF" stroke-width="2"></circle>
+            <circle cx="385" cy="155" r="6" fill="#1B6B58" stroke="#FFFFFF" stroke-width="2"></circle>
+            <circle cx="415" cy="165" r="6" fill="#1B6B58" stroke="#FFFFFF" stroke-width="2"></circle>
+
+            <!-- Route 2: RT-AND (Terracotta) -->
+            <path d="M 105 360 L 145 340 L 180 365 L 135 388" fill="none" stroke="#D96B38" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="105" cy="360" r="6" fill="#1B6B58" stroke="#FFFFFF" stroke-width="2"></circle>
+            <circle cx="180" cy="365" r="6" fill="#1B6B58" stroke="#FFFFFF" stroke-width="2"></circle>
+            <circle cx="135" cy="388" r="6" fill="#1B6B58" stroke="#FFFFFF" stroke-width="2"></circle>
+
+            <!-- Row 7: Pulsing Amber Pin (Córdoba) -->
+            <g id="row7-pin" transform="translate(145, 340)">
+              <circle r="22" fill="#D97706" opacity="0.22" class="animate-ping" style="transform-box: fill-box; transform-origin: center;"></circle>
+              <circle r="11" fill="#D97706" stroke="#FFFFFF" stroke-width="2.5"></circle>
+              <text y="3.5" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">7</text>
+            </g>
+          </svg>
+
+          <!-- Map Callout Chip for Row 7 -->
+          <div class="absolute bottom-md left-md right-md bg-surface-card/90 backdrop-blur-md border border-outline-subtle rounded p-md flex items-center justify-between gap-sm">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Row 7: Córdoba</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Likely match: Andalusia, Spain (along RT-AND)</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums shrink-0">37.8882, -4.7794</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Sticky Footer Bar -->
+    <footer class="fixed bottom-0 inset-x-0 z-20 bg-surface-card border-t border-outline-subtle px-xl py-md flex items-center justify-between gap-md">
+      <button type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-surface border border-outline-subtle text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back</span>
+      </button>
+
+      <button id="confirm-import-btn" type="button" disabled class="inline-flex items-center gap-sm px-xl py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change disabled:bg-surface-muted disabled:text-on-surface-muted disabled:border disabled:border-outline-subtle disabled:pointer-events-none">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg">Confirm &amp; Import 2 Routes (15 Stages)</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const select = document.getElementById('cordoba-select');
+      const confirmBtn = document.getElementById('confirm-import-btn');
+      const row7 = document.getElementById('row-7');
+      const banner = document.getElementById('geocode-banner');
+      const bannerText = document.getElementById('banner-text');
+
+      if (select && confirmBtn) {
+        select.addEventListener('change', function () {
+          const resolved = Boolean(select.value);
+          confirmBtn.disabled = !resolved;
+          if (row7) {
+            row7.classList.toggle('bg-status-upcoming-bg', !resolved);
+            row7.classList.toggle('bg-status-ok-bg', resolved);
+          }
+          if (banner && bannerText) {
+            banner.classList.toggle('bg-status-upcoming-bg', !resolved);
+            banner.classList.toggle('bg-status-ok-bg', resolved);
+            bannerText.textContent = resolved
+              ? '15 of 15 stops geocoded · Ready for atomic import'
+              : '14 of 15 stops geocoded · 1 ambiguous city needs your review before atomic import';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

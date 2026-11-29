@@ -1,0 +1,605 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alsacia y Selva Negra — CamperRoute</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B6B58',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#005141',
+        'primary-container': '#E9F3ED',
+        'on-primary-container': '#00382C',
+        'terracotta': '#D96B38',
+        'terracotta-hover': '#C05827',
+        'terracotta-container': '#FFEDE7',
+        'on-terracotta-container': '#581D00',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#F1F5F9',
+        'on-surface': '#0B1C30',
+        'on-surface-muted': '#505F76',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'status-overdue': '#DC2626',
+        'status-overdue-bg': '#FFEDEA',
+        'status-overdue-text': '#93000B',
+        'status-urgent': '#EA580C',
+        'status-urgent-bg': '#FFEDE7',
+        'status-urgent-text': '#7F2B00',
+        'status-upcoming': '#D97706',
+        'status-upcoming-bg': '#FFEDE3',
+        'status-upcoming-text': '#6E3900',
+        'status-ok': '#16A34A',
+        'status-ok-bg': '#DCFCE7',
+        'status-ok-text': '#005320',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar (Shell Parity) -->
+    <aside id="sidebar" class="w-full lg:w-64 shrink-0 bg-surface-card border-b lg:border-b-0 lg:border-r border-outline-subtle flex flex-col justify-between min-h-0 lg:min-h-[1024px] transition-[width] duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-lg flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-sm">
+          <a href="../dashboard-desktop/CamperRouteDashboard.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 17h18M5 17V9a2 2 0 0 1 2-2h7l4 4v6M7 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0"></path>
+                <path d="M9 7V4l3 1.5L9 7z"></path>
+              </svg>
+            </span>
+            <div class="sidebar-label flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-none">CamperRoute</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-xs">Overland Telemetry</span>
+            </div>
+          </a>
+          <button id="sidebar-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface hover:bg-surface-muted transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-row lg:flex-col gap-xs overflow-x-auto lg:overflow-visible">
+          <a href="../dashboard-desktop/CamperRouteDashboard.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">Dashboard</span>
+          </a>
+          <a href="#routes" class="flex items-center gap-sm px-md py-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg shrink-0">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">Routes</span>
+          </a>
+          <a href="#pois" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">POIs</span>
+          </a>
+          <a href="#finances" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">Finances</span>
+          </a>
+          <a href="#vehicle" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">build</span>
+            <span data-design-text-token="label-lg" class="sidebar-label whitespace-nowrap">Vehicle &amp; Maintenance</span>
+          </a>
+          <a href="#alerts" class="flex items-center justify-between gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change shrink-0">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-lg" class="sidebar-label">Alerts</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="2 active alerts" class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-status-overdue text-on-primary font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">2</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-md p-lg border-t border-outline-subtle">
+        <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-lg shrink-0">
+          <span data-design-text-token="label-lg">EL</span>
+        </div>
+        <div class="sidebar-label min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Elena Lindqvist</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Sprinter 4x4 · EU</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Contextual Route Detail Header -->
+      <header class="bg-surface-card border-b border-outline-subtle px-xl py-lg flex flex-col gap-md">
+        <!-- Breadcrumb & Secondary Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-on-surface-muted">
+            <a href="#routes" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">Routes</span>
+            </a>
+            <span class="text-on-surface-muted">/</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Alsacia y Selva Negra</span>
+          </nav>
+
+          <div class="flex items-center gap-sm">
+            <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-surface border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-muted transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>
+              <span data-design-text-token="label-sm">Edit</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-surface border border-outline-subtle text-status-overdue-text font-label text-label-sm hover:bg-status-overdue-bg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span>
+              <span data-design-text-token="label-sm">Delete Route</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Title, Status, Rating & Telemetry Badges -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-md">
+          <div class="flex flex-col gap-sm">
+            <div class="flex flex-wrap items-center gap-md">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface" contenteditable="true" aria-label="Editable route title">Alsacia y Selva Negra</h1>
+              <span data-component-id="badge-ok" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-ok-bg text-status-ok-text font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px] text-status-ok" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm">Completed</span>
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-md">
+              <span class="inline-flex items-center gap-xs text-on-surface-muted">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Aug 04 – Aug 16, 2026 · 12 days</span>
+              </span>
+              <span class="inline-flex items-center gap-xs" aria-label="5 out of 5 stars">
+                <span class="material-symbols-outlined text-[16px] text-status-upcoming" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px] text-status-upcoming" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px] text-status-upcoming" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px] text-status-upcoming" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[16px] text-status-upcoming" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded bg-surface border border-outline-subtle font-label text-label-sm text-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">airport_shuttle</span>
+              <span data-design-text-token="label-sm">La Granate</span>
+            </span>
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded bg-surface border border-outline-subtle font-mono text-mono-sm text-on-surface tabular-nums">
+              <span data-design-text-token="mono-sm">1,420 km</span>
+            </span>
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">€1,380</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Horizontal Tabs -->
+        <div class="flex items-center gap-lg border-t border-outline-subtle pt-md -mb-lg" role="tablist" aria-label="Route sections">
+          <button type="button" role="tab" aria-selected="true" data-tab="panel-stages" class="route-tab pb-md border-b-2 border-primary text-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Stages (6)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="panel-expenses" class="route-tab pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Expenses (€1,380)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="panel-pois" class="route-tab pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Linked POIs (8)</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 p-xl">
+        <!-- Tab 1: Stages (60% Timeline / 40% Sticky Map + Expenses Preview) -->
+        <section id="panel-stages" role="tabpanel" class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <!-- Left 60% (7 cols): Ordered Stage Timeline -->
+          <div class="lg:col-span-7 flex flex-col gap-md">
+            <!-- Stage 1 (Expanded Checklist) -->
+            <article class="bg-surface-card border border-outline-subtle rounded-md p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[20px] text-outline cursor-grab mt-xs shrink-0" aria-hidden="true">drag_indicator</span>
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums">1</span>
+
+              <div class="flex-1 min-w-0 flex flex-col gap-sm">
+                <header class="flex flex-wrap items-center justify-between gap-sm">
+                  <div>
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Colmar, France</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Arrival Aug 04, 2026</p>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <span class="px-sm py-xs rounded-full bg-surface-muted text-on-surface font-label text-label-sm">
+                      <span data-design-text-token="label-sm">2 nights</span>
+                    </span>
+                    <span class="px-sm py-xs rounded bg-terracotta-container text-on-terracotta-container font-mono text-mono-sm tabular-nums">
+                      <span data-design-text-token="mono-sm">+245 km</span>
+                    </span>
+                  </div>
+                </header>
+
+                <!-- Expandable What to see Checklist -->
+                <details open class="bg-surface border border-outline-subtle rounded p-md">
+                  <summary class="cursor-pointer font-label text-label-sm text-on-surface flex items-center justify-between">
+                    <span data-design-text-token="label-sm">What to see (2/3)</span>
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <ul class="mt-sm flex flex-col gap-xs">
+                    <li class="flex items-center gap-sm">
+                      <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted line-through">Petite Venise</span>
+                    </li>
+                    <li class="flex items-center gap-sm">
+                      <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted line-through">Barrio de los Curtidores</span>
+                    </li>
+                    <li class="flex items-center gap-sm">
+                      <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Museo Unterlinden</span>
+                    </li>
+                  </ul>
+                </details>
+
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Parked at Área AC Colmar by the canal; quiet nights and easy 10-minute walk into the old town.
+                </p>
+              </div>
+            </article>
+
+            <!-- Stage 2 -->
+            <article class="bg-surface-card border border-outline-subtle rounded-md p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[20px] text-outline cursor-grab mt-xs shrink-0" aria-hidden="true">drag_indicator</span>
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums">2</span>
+
+              <div class="flex-1 min-w-0 flex flex-col gap-sm">
+                <header class="flex flex-wrap items-center justify-between gap-sm">
+                  <div>
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Riquewihr &amp; Haut-Koenigsbourg, France</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Arrival Aug 06, 2026</p>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <span class="px-sm py-xs rounded-full bg-surface-muted text-on-surface font-label text-label-sm">
+                      <span data-design-text-token="label-sm">2 nights</span>
+                    </span>
+                    <span class="px-sm py-xs rounded bg-terracotta-container text-on-terracotta-container font-mono text-mono-sm tabular-nums">
+                      <span data-design-text-token="mono-sm">+68 km</span>
+                    </span>
+                  </div>
+                </header>
+                <details class="bg-surface border border-outline-subtle rounded p-md">
+                  <summary class="cursor-pointer font-label text-label-sm text-on-surface flex items-center justify-between">
+                    <span data-design-text-token="label-sm">What to see (2/2)</span>
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <ul class="mt-sm flex flex-col gap-xs">
+                    <li class="flex items-center gap-sm">
+                      <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted line-through">Dolder Tower &amp; Wine Route</span>
+                    </li>
+                    <li class="flex items-center gap-sm">
+                      <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted line-through">Château du Haut-Koenigsbourg</span>
+                    </li>
+                  </ul>
+                </details>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Vineyard aire just below the ramparts; arrived before 16:00 to secure level gravel spots.
+                </p>
+              </div>
+            </article>
+
+            <!-- Stage 3 -->
+            <article class="bg-surface-card border border-outline-subtle rounded-md p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[20px] text-outline cursor-grab mt-xs shrink-0" aria-hidden="true">drag_indicator</span>
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums">3</span>
+
+              <div class="flex-1 min-w-0 flex flex-col gap-sm">
+                <header class="flex flex-wrap items-center justify-between gap-sm">
+                  <div>
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Strasbourg, France</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Arrival Aug 08, 2026</p>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <span class="px-sm py-xs rounded-full bg-surface-muted text-on-surface font-label text-label-sm">
+                      <span data-design-text-token="label-sm">2 nights</span>
+                    </span>
+                    <span class="px-sm py-xs rounded bg-terracotta-container text-on-terracotta-container font-mono text-mono-sm tabular-nums">
+                      <span data-design-text-token="mono-sm">+74 km</span>
+                    </span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Kehl Rhine-side Stellplatz; crossed the pedestrian bridge by bike into Petite France.
+                </p>
+              </div>
+            </article>
+
+            <!-- Stage 4 -->
+            <article class="bg-surface-card border border-outline-subtle rounded-md p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[20px] text-outline cursor-grab mt-xs shrink-0" aria-hidden="true">drag_indicator</span>
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums">4</span>
+
+              <div class="flex-1 min-w-0 flex flex-col gap-sm">
+                <header class="flex flex-wrap items-center justify-between gap-sm">
+                  <div>
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Baden-Baden &amp; Mummelsee, Germany</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Arrival Aug 10, 2026</p>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <span class="px-sm py-xs rounded-full bg-surface-muted text-on-surface font-label text-label-sm">
+                      <span data-design-text-token="label-sm">2 nights</span>
+                    </span>
+                    <span class="px-sm py-xs rounded bg-terracotta-container text-on-terracotta-container font-mono text-mono-sm tabular-nums">
+                      <span data-design-text-token="mono-sm">+115 km</span>
+                    </span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Climbed the Schwarzwaldhochstraße (B500); cool mountain air at 1,036 m elevation.
+                </p>
+              </div>
+            </article>
+
+            <!-- Stage 5 -->
+            <article class="bg-surface-card border border-outline-subtle rounded-md p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[20px] text-outline cursor-grab mt-xs shrink-0" aria-hidden="true">drag_indicator</span>
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums">5</span>
+
+              <div class="flex-1 min-w-0 flex flex-col gap-sm">
+                <header class="flex flex-wrap items-center justify-between gap-sm">
+                  <div>
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Triberg &amp; Titisee, Germany</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Arrival Aug 12, 2026</p>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <span class="px-sm py-xs rounded-full bg-surface-muted text-on-surface font-label text-label-sm">
+                      <span data-design-text-token="label-sm">2 nights</span>
+                    </span>
+                    <span class="px-sm py-xs rounded bg-terracotta-container text-on-terracotta-container font-mono text-mono-sm tabular-nums">
+                      <span data-design-text-token="mono-sm">+138 km</span>
+                    </span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Early morning hike at Triberg waterfalls before tour buses arrived, then lakeside camp at Titisee.
+                </p>
+              </div>
+            </article>
+
+            <!-- Stage 6 -->
+            <article class="bg-surface-card border border-outline-subtle rounded-md p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[20px] text-outline cursor-grab mt-xs shrink-0" aria-hidden="true">drag_indicator</span>
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums">6</span>
+
+              <div class="flex-1 min-w-0 flex flex-col gap-sm">
+                <header class="flex flex-wrap items-center justify-between gap-sm">
+                  <div>
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Freiburg im Breisgau, Germany</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Arrival Aug 14, 2026</p>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <span class="px-sm py-xs rounded-full bg-surface-muted text-on-surface font-label text-label-sm">
+                      <span data-design-text-token="label-sm">2 nights</span>
+                    </span>
+                    <span class="px-sm py-xs rounded bg-terracotta-container text-on-terracotta-container font-mono text-mono-sm tabular-nums">
+                      <span data-design-text-token="mono-sm">+180 km</span>
+                    </span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Final Black Forest stop; refilled LPG and greywater service before highway return leg.
+                </p>
+              </div>
+            </article>
+
+            <!-- Subtle + Add Stage Button -->
+            <button type="button" class="w-full py-md rounded-md border border-dashed border-outline bg-surface-card hover:bg-surface-muted text-primary font-label text-label-lg inline-flex items-center justify-center gap-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add Stage</span>
+            </button>
+          </div>
+
+          <!-- Right 40% (5 cols): Sticky Route Map + Secondary Expenses Summary Card -->
+          <div class="lg:col-span-5 lg:sticky lg:top-6 flex flex-col gap-lg">
+            <!-- Sticky Route Map -->
+            <div class="bg-surface-card border border-outline-subtle rounded-md overflow-hidden">
+              <div class="px-lg py-md border-b border-outline-subtle flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Route Corridor</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">6 stages · 1,420 km</span>
+              </div>
+              <svg viewBox="0 0 440 340" class="w-full h-auto block bg-surface" role="img" aria-label="Alsace and Black Forest route map">
+                <defs>
+                  <pattern id="route-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="0.6" stroke-dasharray="2 4"></path>
+                  </pattern>
+                </defs>
+                <rect width="440" height="340" fill="#F8FAFC"></rect>
+                <rect width="440" height="340" fill="url(#route-grid)"></rect>
+                <!-- Rhine River Corridor -->
+                <path d="M 215 10 C 210 90, 225 180, 205 330" fill="none" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"></path>
+                <!-- Route Polyline -->
+                <path d="M 110 250 L 130 190 L 185 110 L 290 120 L 325 205 L 265 265" fill="none" stroke="#D96B38" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                <!-- Stage Pins 1..6 -->
+                <g transform="translate(110, 250)"><circle r="13" fill="#1B6B58" stroke="#FFFFFF" stroke-width="2"></circle><text y="4" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">1</text></g>
+                <g transform="translate(130, 190)"><circle r="13" fill="#1B6B58" stroke="#FFFFFF" stroke-width="2"></circle><text y="4" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">2</text></g>
+                <g transform="translate(185, 110)"><circle r="13" fill="#1B6B58" stroke="#FFFFFF" stroke-width="2"></circle><text y="4" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">3</text></g>
+                <g transform="translate(290, 120)"><circle r="13" fill="#1B6B58" stroke="#FFFFFF" stroke-width="2"></circle><text y="4" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">4</text></g>
+                <g transform="translate(325, 205)"><circle r="13" fill="#1B6B58" stroke="#FFFFFF" stroke-width="2"></circle><text y="4" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">5</text></g>
+                <g transform="translate(265, 265)"><circle r="13" fill="#D96B38" stroke="#FFFFFF" stroke-width="2"></circle><text y="4" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">6</text></g>
+              </svg>
+            </div>
+
+            <!-- Secondary Compact Card Preview: Expenses Summary -->
+            <article class="bg-surface-card border border-outline-subtle rounded-md p-lg flex flex-col gap-md">
+              <header class="flex items-center justify-between">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Expenses Summary</h2>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Preview</span>
+              </header>
+
+              <!-- 3 Metric Pills -->
+              <div class="grid grid-cols-3 gap-xs">
+                <div class="px-sm py-xs rounded bg-surface border border-outline-subtle text-center">
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">€1,380</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Total</p>
+                </div>
+                <div class="px-sm py-xs rounded bg-surface border border-outline-subtle text-center">
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">€115/day</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Daily</p>
+                </div>
+                <div class="px-sm py-xs rounded bg-surface border border-outline-subtle text-center">
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">€0.97/km</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Per km</p>
+                </div>
+              </div>
+
+              <!-- Horizontal Bar Breakdown by Category -->
+              <div class="flex flex-col gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Fuel</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">€460</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full w-1/3 bg-primary rounded-full"></div></div>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Overnight</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">€340</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full w-1/4 bg-terracotta rounded-full"></div></div>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Food</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">€310</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full w-[22%] bg-status-upcoming rounded-full"></div></div>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Tolls</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">€145</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full w-[11%] bg-on-surface-muted rounded-full"></div></div>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Visits</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">€125</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full w-[9%] bg-status-ok rounded-full"></div></div>
+                </div>
+              </div>
+
+              <button type="button" class="w-full py-md rounded bg-terracotta-hover text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-sm hover:bg-terracotta transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">Add Expense</span>
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <!-- Tab 2: Expenses (Hidden by default) -->
+        <section id="panel-expenses" role="tabpanel" class="hidden bg-surface-card border border-outline-subtle rounded-md p-xl">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mb-md">Expenses Breakdown (€1,380)</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Full ledger across Fuel (€460), Overnight (€340), Food (€310), Tolls (€145), and Visits (€125).</p>
+        </section>
+
+        <!-- Tab 3: Linked POIs (Hidden by default) -->
+        <section id="panel-pois" role="tabpanel" class="hidden bg-surface-card border border-outline-subtle rounded-md p-xl">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mb-md">Linked POIs (8)</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Includes Área AC Colmar (4.5 ★), Stellplatz Kehl, and Titisee Lakeside Camp.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const labels = document.querySelectorAll('.sidebar-label');
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          const collapsed = sidebar.classList.toggle('lg:w-[72px]');
+          sidebar.classList.toggle('lg:w-64', !collapsed);
+          labels.forEach(function (el) { el.classList.toggle('hidden', collapsed); });
+        });
+      }
+
+      document.querySelectorAll('.route-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.route-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-primary', 'text-primary');
+            t.classList.add('border-transparent', 'text-on-surface-muted');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-primary', 'text-primary');
+          tab.classList.remove('border-transparent', 'text-on-surface-muted');
+
+          document.querySelectorAll('[role="tabpanel"]').forEach(function (p) { p.classList.add('hidden'); });
+          const target = document.getElementById(tab.getAttribute('data-tab'));
+          if (target) target.classList.remove('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

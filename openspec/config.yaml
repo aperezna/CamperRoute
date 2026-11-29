@@ -1,0 +1,75 @@
+version: 1
+
+project:
+  name: CamperRoute
+  workflow: sdd
+  interaction: interactive
+  persistence: hybrid
+  persistence_backends:
+    - openspec
+    - engram
+
+quality:
+  strict_tdd: true
+  coverage:
+    global_minimum: 80
+    domain_minimum: 100
+    domain_path: src/domain/**
+
+delivery:
+  batch_budget_loc: 400
+  batch_strategy: auto-forecast
+  oversized_batch_strategy: stacked-batches
+  post_batch_verification:
+    enabled: true
+    rdd:
+      enabled: true
+      lenses:
+        - risk
+        - readability
+        - reliability
+        - resilience
+    gga_audit: true
+
+verification:
+  commands:
+    - id: build
+      command: pnpm build
+      status: pending
+    - id: typecheck-lint
+      command: pnpm typecheck && pnpm lint
+      status: pending
+    - id: unit
+      command: pnpm test:unit
+      status: pending
+      notes: Strict TDD — 100% en src/domain
+    - id: integration
+      command: pnpm test:integration
+      status: pending
+      notes: PostgreSQL + ACID + Multi-Tenant IDOR
+    - id: coverage
+      command: pnpm test:coverage
+      status: pending
+      notes: Cobertura Global (≥ 80%)
+    - id: e2e
+      command: pnpm test:e2e
+      status: pending
+      notes: E2E Críticos
+  pending_until: lote-a-bootstrap
+
+stack:
+  runtime: Node.js 22 LTS
+  package_manager: pnpm 9+
+  frontend:
+    - Next.js 15
+    - React 19
+    - TypeScript 5
+    - Tailwind CSS v4
+  data:
+    - Drizzle ORM
+    - PostgreSQL 16
+  auth: Better Auth
+  testing:
+    - Vitest
+    - Playwright
+  deployment: Docker ARM64

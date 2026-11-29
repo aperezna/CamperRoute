@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maintenance Alerts — CamperRoute</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B6B58',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#005141',
+        'primary-container': '#E9F3ED',
+        'on-primary-container': '#00382C',
+        'terracotta': '#D96B38',
+        'terracotta-hover': '#C05827',
+        'terracotta-container': '#FFEDE7',
+        'on-terracotta-container': '#581D00',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#F1F5F9',
+        'on-surface': '#0B1C30',
+        'on-surface-muted': '#505F76',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'status-overdue': '#DC2626',
+        'status-overdue-bg': '#FFEDEA',
+        'status-overdue-text': '#93000B',
+        'status-urgent': '#EA580C',
+        'status-urgent-bg': '#FFEDE7',
+        'status-urgent-text': '#7F2B00',
+        'status-upcoming': '#D97706',
+        'status-upcoming-bg': '#FFEDE3',
+        'status-upcoming-text': '#6E3900',
+        'status-ok': '#16A34A',
+        'status-ok-bg': '#DCFCE7',
+        'status-ok-text': '#005320',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar (Shell Parity) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-surface-card border-b lg:border-b-0 lg:border-r border-outline-subtle flex flex-col justify-between min-h-0 lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-lg flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-sm">
+          <a href="../dashboard-desktop/CamperRouteDashboard.html" class="flex items-center gap-sm">
+            <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 17h18M5 17V9a2 2 0 0 1 2-2h7l4 4v6M7 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0"></path>
+                <path d="M9 7V4l3 1.5L9 7z"></path>
+              </svg>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-none">CamperRoute</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-xs">Overland Telemetry</span>
+            </div>
+          </a>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-row lg:flex-col gap-xs overflow-x-auto lg:overflow-visible">
+          <a href="../dashboard-desktop/CamperRouteDashboard.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../route-detail-desktop/RouteDetailAlsacia.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg">Routes</span>
+          </a>
+          <a href="#pois" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg">POIs</span>
+          </a>
+          <a href="#finances" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Finances</span>
+          </a>
+          <a href="#vehicle" class="flex items-center gap-sm px-md py-sm rounded text-on-surface-muted hover:bg-surface-muted hover:text-on-surface font-label text-label-lg shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">build</span>
+            <span data-design-text-token="label-lg" class="whitespace-nowrap">Vehicle &amp; Maintenance</span>
+          </a>
+          <a href="#alerts" class="flex items-center justify-between gap-sm px-md py-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg shrink-0">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-lg">Alerts</span>
+            </span>
+            <span role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-status-overdue text-on-primary font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">2</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-md p-lg border-t border-outline-subtle">
+        <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-lg shrink-0">
+          <span data-design-text-token="label-lg">EL</span>
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Elena Lindqvist</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Sprinter 4x4 · EU</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Background View: Maintenance Alerts -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface-card border-b border-outline-subtle px-xl py-lg flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-md">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Maintenance Alerts</h1>
+          <div class="flex items-center gap-sm px-md py-xs rounded bg-surface border border-outline-subtle">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">airport_shuttle</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">La Granate · 84,250 km</span>
+          </div>
+        </div>
+
+        <button type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-terracotta-hover text-on-primary font-label text-label-lg hover:bg-terracotta transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">New Alert</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-xl flex flex-col gap-xl">
+        <!-- Summary Status Strip -->
+        <section aria-label="Alert status summary" class="grid grid-cols-2 lg:grid-cols-4 gap-md">
+          <div class="bg-surface-card border border-outline-subtle rounded-md p-md flex items-center justify-between">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-status-overdue" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Overdue</span>
+            </div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-status-overdue-text tabular-nums">1</span>
+          </div>
+
+          <div class="bg-surface-card border border-outline-subtle rounded-md p-md flex items-center justify-between">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-status-urgent" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Urgent</span>
+            </div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-status-urgent-text tabular-nums">1</span>
+          </div>
+
+          <div class="bg-surface-card border border-outline-subtle rounded-md p-md flex items-center justify-between">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-status-upcoming" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Upcoming</span>
+            </div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-status-upcoming-text tabular-nums">2</span>
+          </div>
+
+          <div class="bg-surface-card border border-outline-subtle rounded-md p-md flex items-center justify-between">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-status-ok" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Up to date</span>
+            </div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-status-ok-text tabular-nums">6</span>
+          </div>
+        </section>
+
+        <!-- Alert Cards List -->
+        <section aria-label="Maintenance alert items" class="flex flex-col gap-md">
+          <!-- Card 1: Urgent Hybrid Trigger (Engine Oil & Filter Change) -->
+          <article class="bg-surface-card border border-outline-subtle rounded-md p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+            <div class="flex-1 flex flex-col gap-md">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded bg-surface-muted text-on-surface font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Chassis</span>
+                </span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Engine Oil &amp; Filter Change</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">· Every 15,000 km or 12 months</span>
+              </div>
+
+              <!-- TWO Slim Progress Bars for Hybrid Triggers -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Time trigger</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">90 days left</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full w-3/4 bg-primary rounded-full"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-status-urgent-text">Distance trigger</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-status-urgent-text tabular-nums">380 km left — Urgent</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-status-urgent-bg overflow-hidden">
+                    <div class="h-full w-[96%] bg-status-urgent rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="open-modal-btn px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">Mark as Completed</span>
+            </button>
+          </article>
+
+          <!-- Card 2: Overdue Legal/Fixed -->
+          <article class="bg-surface-card border border-outline-subtle rounded-md p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+            <div class="flex-1 flex flex-col gap-md">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded bg-surface-muted text-on-surface font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Legal/Fixed</span>
+                </span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">ITV Technical Inspection</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">· Every 12 months</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-status-overdue-text">Time trigger</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-status-overdue-text tabular-nums">Overdue 3d</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-status-overdue-bg overflow-hidden">
+                    <div class="h-full w-full bg-status-overdue rounded-full"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Distance trigger</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">Not applicable</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-muted"></div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="open-modal-btn px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">Mark as Completed</span>
+            </button>
+          </article>
+
+          <!-- Card 3: Upcoming Living Area -->
+          <article class="bg-surface-card border border-outline-subtle rounded-md p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+            <div class="flex-1 flex flex-col gap-md">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded bg-surface-muted text-on-surface font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Living Area</span>
+                </span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Habitation Gas Check &amp; Regulator</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">· Every 24 months</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-status-upcoming-text">Time trigger</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-status-upcoming-text tabular-nums">24 days left</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-status-upcoming-bg overflow-hidden">
+                    <div class="h-full w-[90%] bg-status-upcoming rounded-full"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Distance trigger</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">Not applicable</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-muted"></div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="open-modal-btn px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">Mark as Completed</span>
+            </button>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Foreground Centered Modal: Complete Maintenance Alert -->
+    <div id="complete-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-40 pointer-events-none flex items-center justify-center p-lg">
+      <div class="pointer-events-auto w-full max-w-lg bg-surface-card border border-outline rounded-lg shadow-2xl overflow-hidden flex flex-col">
+        <!-- Modal Header -->
+        <header class="px-xl py-lg border-b border-outline-subtle flex items-start justify-between gap-md">
+          <div>
+            <span class="px-sm py-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Chassis · La Granate</span>
+            </span>
+            <h2 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-sm">Complete Maintenance Alert</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Engine Oil &amp; Filter Change</p>
+          </div>
+          <button id="close-modal-btn" type="button" aria-label="Close modal" class="w-8 h-8 rounded bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Pre-filled Form -->
+        <form class="p-xl flex flex-col gap-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="service-date" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Date</label>
+              <input id="service-date" type="date" value="2026-11-29" class="rounded border-outline bg-surface font-mono text-mono-sm text-on-surface focus:ring-primary focus:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="service-cost" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Real Cost (EUR)</label>
+              <input id="service-cost" type="text" value="€215.00" class="rounded border-outline bg-surface font-mono text-mono-sm text-on-surface tabular-nums focus:ring-primary focus:border-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="service-odometer" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Odometer at service</label>
+            <input id="service-odometer" type="text" value="84,620 km" class="rounded border-outline bg-surface font-mono text-mono-sm text-on-surface tabular-nums focus:ring-primary focus:border-primary">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary">Will update vehicle odometer from 84,250 km</p>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="service-workshop" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Workshop / Provider</label>
+            <input id="service-workshop" type="text" value="Talleres NordVan · Irún" class="rounded border-outline bg-surface font-body text-body-sm text-on-surface focus:ring-primary focus:border-primary">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="service-notes" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Technical Notes</label>
+            <textarea id="service-notes" rows="2" class="rounded border-outline bg-surface font-body text-body-sm text-on-surface focus:ring-primary focus:border-primary">5W-30 synthetic oil (9.5L), OEM oil filter &amp; sump washer replaced.</textarea>
+          </div>
+
+          <!-- Highlighted Green Atomic Action Preview Box -->
+          <div class="p-md rounded bg-status-ok-bg border border-outline-subtle flex items-start gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-status-ok mt-0.5 shrink-0" aria-hidden="true">task_alt</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-status-ok-text text-pretty">
+              Atomic action: Will create Maintenance Log entry, update odometer to 84,620 km, and schedule next alert for 99,620 km or Nov 2027
+            </p>
+          </div>
+
+          <footer class="pt-sm flex items-center justify-end gap-sm">
+            <button type="button" id="cancel-modal-btn" class="px-lg py-sm rounded bg-surface border border-outline-subtle text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <button type="submit" class="px-xl py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Save &amp; Reschedule</span>
+            </button>
+          </footer>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('complete-modal');
+      const closeBtn = document.getElementById('close-modal-btn');
+      const cancelBtn = document.getElementById('cancel-modal-btn');
+      document.querySelectorAll('.open-modal-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (modal) modal.classList.remove('hidden');
+        });
+      });
+      [closeBtn, cancelBtn].forEach(function (btn) {
+        if (btn && modal) {
+          btn.addEventListener('click', function () { modal.classList.add('hidden'); });
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
