@@ -33,6 +33,7 @@ describe("route use cases", () => {
     const repository = {
       listByUser: vi.fn().mockResolvedValue([{ id: "route-1", userId: "user-a", vehicleId: "vehicle-1", name: "Atlantic" }]),
       create: vi.fn(),
+      deleteWithSummary: vi.fn(),
     };
 
     const result = await listRoutesUseCase(repository, { userId: "user-a" });
@@ -45,6 +46,7 @@ describe("route use cases", () => {
     const repository = {
       listByUser: vi.fn(),
       create: vi.fn().mockResolvedValue({ id: "route-1", userId: "user-a", vehicleId: "vehicle-1", name: "Atlantic" }),
+      deleteWithSummary: vi.fn(),
     };
 
     const result = await createRouteUseCase(repository, {

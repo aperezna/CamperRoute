@@ -1,4 +1,4 @@
-import type { CreateRouteInput, Route, RouteRepository } from "./ports/routes";
+import type { CreateRouteInput, Route, RouteDeletionSummary, RouteRepository } from "./ports/routes";
 import type { AuthenticatedUser } from "./vehicles";
 
 export async function listRoutesUseCase(
@@ -16,4 +16,15 @@ export async function createRouteUseCase(
     vehicleId: input.vehicleId,
     name: input.name,
   });
+}
+
+export async function deleteRouteUseCase(
+  repository: RouteRepository,
+  user: AuthenticatedUser,
+  routeId: string,
+  confirmed: boolean,
+  deletePois = false,
+): Promise<RouteDeletionSummary> {
+  if (!confirmed) throw new Error("Route deletion requires confirmation");
+  return repository.deleteWithSummary(user.userId, routeId, deletePois);
 }

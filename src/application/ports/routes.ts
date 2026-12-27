@@ -19,7 +19,25 @@ export class RouteVehicleNotFoundError extends Error {
   }
 }
 
+export type RouteDeletionSummary = {
+  routeId: string;
+  stageCount: number;
+  expenseCount: number;
+  poiCount: number;
+  deletedPoiCount: number;
+};
+
+export class RouteNotFoundError extends Error {
+  readonly code = "ROUTE_NOT_FOUND" as const;
+
+  constructor() {
+    super("Route not found");
+    this.name = "RouteNotFoundError";
+  }
+}
+
 export type RouteRepository = {
   listByUser: (userId: string) => Promise<Route[]>;
   create: (userId: string, input: CreateRouteInput) => Promise<Route>;
+  deleteWithSummary: (userId: string, routeId: string, deletePois: boolean) => Promise<RouteDeletionSummary>;
 };
