@@ -3,16 +3,10 @@ import { describe, expect, it } from "vitest";
 const databaseUrl = process.env.DATABASE_URL ?? "postgresql://camperroute:local-development-only@127.0.0.1:5432/camperroute";
 
 describe("GET /api/health integration", () => {
-  it("reports the local PostgreSQL service when it is available", async (context) => {
+  it("reports the local PostgreSQL service", async () => {
     process.env.DATABASE_URL = databaseUrl;
     const { GET } = await import("../../src/app/api/health/route");
     const response = await GET();
-
-    if (response.status === 503) {
-      console.warn(`Skipping PostgreSQL integration: ${databaseUrl} is unavailable`);
-      context.skip();
-      return;
-    }
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ data: { status: "ok", db: "up" } });
