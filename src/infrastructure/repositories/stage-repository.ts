@@ -43,9 +43,12 @@ const stageSelection = {
 };
 
 async function recalculateRouteTotal(transaction: Transaction, userId: string, routeId: string): Promise<void> {
-  const [route] = await transaction.select({ manual: routes.kmManualOverride }).from(routes)
-    .where(and(eq(routes.userId, userId), eq(routes.id, routeId)));
-  if (!route || route.manual) return;
+  const lockedRoute = await transaction.execute<{ km_manual_override: boolean }>(sql`
+    select km_manual_override from ${routes}
+    where ${routes.userId} = ${userId} and ${routes.id} = ${routeId}
+    for update
+  `);
+  if (!lockedRoute.rows[0] || lockedRoute.rows[0].km_manual_override) return;
 
   await transaction.update(routes).set({
     totalKm: sql<string>`coalesce((select sum(${stages.stageKm}) from ${stages} where ${stages.userId} = ${userId} and ${stages.routeId} = ${routeId}), 0)`,
