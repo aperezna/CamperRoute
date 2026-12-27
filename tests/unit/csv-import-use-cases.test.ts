@@ -28,15 +28,24 @@ describe("CSV import use cases", () => {
     expect(repository.commit).toHaveBeenCalledWith("user-1", { vehicleId: "vehicle-1", routes });
   });
 
-  it("serializes Nominatim calls and degrades HTTP failures", async () => {
+  it("serializes concurrent Nominatim calls and degrades HTTP failures", async () => {
     let now = 0;
     const sleep = vi.fn(async (milliseconds: number) => { now += milliseconds; });
     const fetcher = vi.fn().mockResolvedValue({ ok: false, json: async () => [] });
     const geocoder = new NominatimGeocoder("CamperRoute/1.0", { fetcher, now: () => now, sleep });
-    await geocoder.geocode("Madrid", "ES");
-    await geocoder.geocode("Toledo", "ES");
+    await Promise.all([geocoder.geocode("Madrid", "ES"), geocoder.geocode("Toledo", "ES")]);
     expect(sleep).toHaveBeenCalledWith(1100);
     expect((await geocoder.geocode("Madrid", "ES")).status).toBe("not_found");
     expect(fetcher).toHaveBeenCalledTimes(3);
+  });
+
+  it("preserves explicit coordinates and degrades cache outages", async () => {
+    const routes = validateCsvImport(`${header}\n${["R", "Route", "1", "Madrid", "ES", "10", "", "", "", "", "", "", ""].join(",")}\n${["R", "Route", "2", "Madrid", "ES", "20", "", "", "", "", "", "40", "-3"].join(",")}`).routes;
+    const cache = { get: vi.fn().mockRejectedValue(new Error("cache unavailable")), set: vi.fn().mockRejectedValue(new Error("cache unavailable")) };
+    const geocoder = { geocode: vi.fn().mockResolvedValue({ status: "resolved", lat: 41, lng: -4, candidates: [] }) };
+    const result = await geocodeCsvImport(routes, cache, geocoder);
+    expect(result.canCommit).toBe(true);
+    expect(result.routes[0].stages[0]).toMatchObject({ lat: 41, lng: -4, needsGeocoding: false });
+    expect(result.routes[0].stages[1]).toMatchObject({ lat: 40, lng: -3, needsGeocoding: false });
   });
 });

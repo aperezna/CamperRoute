@@ -31,12 +31,15 @@ export async function geocodeCsvImport(
       const key = `${city}|${country}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      const cached = await cache.get(city, country);
+      let cached: Awaited<ReturnType<GeocodingCacheRepository["get"]>> = null;
+      try { cached = await cache.get(city, country); } catch { /* degrade to geocoder/manual resolution */ }
       const geocoding = cached ?? await geocoder.geocode(city, country);
-      if (!cached) await cache.set(city, country, geocoding);
+      if (!cached) {
+        try { await cache.set(city, country, geocoding); } catch { /* cache outage must not abort the preview */ }
+      }
       for (const targetRoute of result) {
         for (const target of targetRoute.stages) {
-          if (normalize(target.city) !== city || normalize(target.country) !== country) continue;
+          if (!target.needsGeocoding || normalize(target.city) !== city || normalize(target.country) !== country) continue;
           if (geocoding.status === "resolved") {
             target.lat = geocoding.lat;
             target.lng = geocoding.lng;

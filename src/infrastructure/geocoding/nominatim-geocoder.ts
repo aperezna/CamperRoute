@@ -12,6 +12,7 @@ const REQUEST_TIMEOUT_MS = 5000;
 
 export class NominatimGeocoder implements Geocoder {
   private lastRequestAt: number | null = null;
+  private queue: Promise<void> = Promise.resolve();
   private readonly fetcher: typeof fetch;
   private readonly now: () => number;
   private readonly sleep: (milliseconds: number) => Promise<void>;
@@ -23,6 +24,12 @@ export class NominatimGeocoder implements Geocoder {
   }
 
   async geocode(city: string, country: string): Promise<GeocodingResult> {
+    const request = this.queue.then(() => this.performGeocode(city, country));
+    this.queue = request.then(() => undefined, () => undefined);
+    return request;
+  }
+
+  private async performGeocode(city: string, country: string): Promise<GeocodingResult> {
     const currentTime = this.now();
     const wait = this.lastRequestAt === null ? 0 : MIN_INTERVAL_MS - (currentTime - this.lastRequestAt);
     if (this.lastRequestAt !== null && wait > 0) await this.sleep(wait);
