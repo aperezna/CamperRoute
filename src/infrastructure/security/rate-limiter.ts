@@ -13,6 +13,7 @@ export class RateLimiter {
   private readonly windowMs: number;
   private readonly maxCleanupPerCheck: number;
   private readonly now: () => number;
+  private cleanupCursor?: Iterator<[string, Entry]>;
 
   constructor(options: {
     limit: number;
@@ -49,14 +50,25 @@ export class RateLimiter {
   }
 
   cleanup(now = this.now()): number {
+    let cursor = this.cleanupCursor ?? this.entries.entries();
     let removed = 0;
-    for (const [key, entry] of this.entries) {
-      if (entry.expiresAt <= now) {
-        this.entries.delete(key);
+    let scanned = 0;
+    let restarted = false;
+    while (scanned < this.maxCleanupPerCheck) {
+      const next = cursor.next();
+      if (next.done) {
+        if (restarted) break;
+        cursor = this.entries.entries();
+        restarted = true;
+        continue;
+      }
+      scanned += 1;
+      if (next.value[1].expiresAt <= now) {
+        this.entries.delete(next.value[0]);
         removed += 1;
-        if (removed >= this.maxCleanupPerCheck) break;
       }
     }
+    this.cleanupCursor = scanned >= this.maxCleanupPerCheck ? cursor : undefined;
     return removed;
   }
 }
@@ -91,7 +103,6 @@ export async function getAuthRateLimitKeys(
   const trustedIp = configuredHeader ? request.headers.get(configuredHeader)?.trim() : undefined;
   if (trustedIp) keys.push(`auth:ip:${pathname}:${trustedIp}`);
 
-  if (!email && !trustedIp) keys.push(`auth:anon:${pathname}`);
   return keys;
 }
 

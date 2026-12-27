@@ -49,16 +49,16 @@ describe("RateLimiter", () => {
   it("isolates account buckets while preserving the original body stream", async () => {
     const request = new Request("https://example.test/api/auth/sign-in/email", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json", "x-real-ip": "203.0.113.21" },
       body: JSON.stringify({ email: "UserA@Test.com" }),
     });
     const limiters = createAuthRateLimiters();
-    const keysA = await getAuthRateLimitKeys(request, "");
+    const keysA = await getAuthRateLimitKeys(request, "x-real-ip");
     const keysB = await getAuthRateLimitKeys(new Request("https://example.test/api/auth/sign-in/email", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json", "x-real-ip": "203.0.113.22" },
       body: JSON.stringify({ email: "userB@test.com" }),
-    }), "");
+    }), "x-real-ip");
 
     for (let index = 0; index < 10; index += 1) checkAuthRateLimits(keysA, limiters);
     expect(checkAuthRateLimits(keysA, limiters).allowed).toBe(false);
@@ -89,7 +89,7 @@ describe("RateLimiter", () => {
       body: "{invalid",
     });
 
-    await expect(getAuthRateLimitKeys(request, "")).resolves.toEqual(["auth:anon:/api/auth/sign-up/email"]);
+    await expect(getAuthRateLimitKeys(request, "")).resolves.toEqual([]);
     expect(await request.text()).toBe("{invalid");
   });
 });

@@ -1,9 +1,10 @@
-@'
 # CamperRoute — Engineering & Audit Rules (gga)
 
 ## Architecture & Layering
-- Strict 4-layer dependency direction: `src/features|app (ui) -> src/application -> src/domain <- src/infrastructure`.
+- `src/app/api/**` is the Composition Root / HTTP Delivery Adapter. It may wire concrete adapters from `src/infrastructure/**` (including `db`, Better Auth, rate limiting, and repositories) to application use cases and Route Handlers.
+- `src/application/**` may depend only on `src/domain/**` and ports/interfaces. It must not import concrete adapters from `src/infrastructure/**`.
 - `src/domain/**` MUST remain 100% pure TypeScript: zero imports from Next.js, React, Drizzle, pg, Better Auth, or Node HTTP.
+- `src/features/**`, `src/components/**`, and client views MUST NOT import `src/infrastructure/db/**` or `src/infrastructure/repositories/**`.
 - Files under `docs/stitch/` are read-only visual references; never import or paste raw Stitch HTML into `src/`.
 
 ## Multi-Tenant Security (Risk)
@@ -17,4 +18,3 @@
 - Strict TDD: minimum 80% global coverage and 100% coverage in `src/domain/**`.
 - ACID SQL transactions required for CSV commit, route deletion, and alert completion.
 - UI handoff: separate Presentational (`features/*/components`, props only, zero fetch/business logic) from Container (`features/*/containers` & `app/**/page.tsx`). Centralize design tokens in `src/app/globals.css`. No dead controls (`href="#"`) or v2 features in v1.
-'@ | Set-Content -Encoding utf8 AGENTS.md
